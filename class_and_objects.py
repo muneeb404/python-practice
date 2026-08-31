@@ -67,4 +67,5 @@ class MyClass:
         print("Accessing class variable:", cls.class_variable)
 
 # Calling the class method using the class name
-MyClass.class_method()
+obj = MyClass()
+obj.class_method()
