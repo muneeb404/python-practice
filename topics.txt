@@ -18,3 +18,10 @@ OOP in Python:
 Classes (blueprint, class attributes __init__(), __str__(), self)
 Objects (instance of class, object attributes)
 Inheritance (super(), method overriding, single, multiple, multi-level, hierarchical & hybrid)
+
+
+multi/single threading
+diamond problem
+MRO
+new/init dunder_methods
+iterators
