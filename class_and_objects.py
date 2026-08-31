@@ -40,3 +40,31 @@ class Employee:
 
 employee = Employee("Emma", "Sales")
 employee.display()
+
+
+# super() function is used to call methods from a parent (superclass)
+class Parent:
+    def show(self):
+        print("This is Parent class method")
+
+class Child(Parent):
+    def show(self):
+        super().show()   # Calling parent method
+        print("This is Child class method")
+
+obj = Child()
+obj.show()
+
+# Class Methods: A class method is a method that is bound to the class and not the instance of the class. 
+# It takes cls as the first parameter instead of self.
+
+class MyClass:
+    class_variable = "I am a class variable"
+
+    @classmethod
+    def class_method(cls):
+        print("This is a class method.")
+        print("Accessing class variable:", cls.class_variable)
+
+# Calling the class method using the class name
+MyClass.class_method()

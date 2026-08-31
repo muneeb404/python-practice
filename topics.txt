@@ -1,0 +1,20 @@
+variables (concept of object references)
+input and output methods
+operators(arithmetic, comparison, logical, assignment)
+data types (int, float, str, bool, NoneType, list, tuple, set, dict)
+conditional statements (if, elif, else, match-case)
+loops (for, while, break, continue, pass, nested loops, infinite, range(), loop with else)
+functions (defining, calling, parameters, return values)
+
+strings (immutable, multi-line strings, slicing, positve/negative index, string formatting, f-strings, string methods, format() del, strip(), replace(), len(), upper(), lower(), concatenation and *repeatition of strings, in keyword)
+lists (mutable, indexing, slicing, list methods, product of lists, append(), insert(), extend(), list(), remove(), pop(), del, clear, Nested lists, Iterating over lists)
+tuples (immutable, indexing, slicing, tuple methods, access the tuples, del, *operator)
+dictionaries (mutable, key-value pairs, indexing, dictionary methods, dict(), del, pop(), popitem(), clear(), Iterate keys and values, nested dictionaries)
+sets (mutable, unordered, unique elements, set methods, add(), union(), intersection(), difference(), clear())
+(static_method decorator, dunder_methods, self-parameter)
+
+
+OOP in Python:
+Classes (blueprint, class attributes __init__(), __str__(), self)
+Objects (instance of class, object attributes)
+Inheritance (super(), method overriding, single, multiple, multi-level, hierarchical & hybrid)

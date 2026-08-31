@@ -14,3 +14,8 @@ print(emptySet1)
 print(type(emptySet1)) # This is a dictionary, not a set
 print(emptySet2)
 print(type(emptySet2))
+
+
+# type casting using set() constructor to create a set from a list, tuple, or string.
+s = set(["a", "b", "c"])
+print(s)
