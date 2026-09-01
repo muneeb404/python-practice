@@ -1,5 +1,5 @@
 An in-depth look at variables, memory, namespaces and scopes
-Python's memory management
+Python's memory management -------------------
 understanding and advanced usage of Python's numerical data types (Booleans, Integers, Floats, Decimals, Fractions, Complex Numbers)
 Boolean expressions and operators
 functions, lambdas and closuresmap, reduce, filter, and partials
