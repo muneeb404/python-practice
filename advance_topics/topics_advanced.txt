@@ -1,37 +1,35 @@
-------       An in-depth look at variables, memory, namespaces and scopes
------------- Python's memory management
------------- understanding and advanced usage of Python's numerical data types (Booleans, Integers, Floats, Decimals, Fractions, Complex Numbers)
------------- Boolean expressions and operators
------------- functions, lambdas and closures, map, reduce, filter, and partials
-------       parameterized decorators, class decorators, and decorator classes
------------- Understand Python's compile-time and run-time and how this affects your code
--            Sequence Types and the sequence protocol
------------- Iterables and the iterable protocol
------------- Iterators and the iterator protocol
------------- List comprehensions and their relation to closures
-Generator functions
-Generator expressions
-14.Context managers
-
+✅ An in-depth look at variables, memory, namespaces and scopes
+✅ Python's memory management
+✅ Understanding and advanced usage of Python's numerical data types (Booleans, Integers, Floats, Decimals, Fractions, Complex Numbers)
+✅ Boolean expressions and operators
+✅ Functions, lambdas and closures, map, reduce, filter, and partials
+✅ Parameterized decorators, class decorators, and decorator classes
+✅ Understand Python's compile-time and run-time and how this affects your code
+✅ Iterables and the iterable protocol
+✅ Iterators and the iterator protocol
+✅ List comprehensions and their relation to closures
+✅ Dictionaries and Sets
+✅ Sequence Types and the sequence protocol
+✅ Context managers
+✅ Generator functions
+✅ Generator expressions
+✅ List comprehensions with generator expressions
 Hash Tables and Hash Functions
 Python's implementation of hash tables
------------- Dictionaries and Sets
 OrderedDict and Python3.6+ equivalences
-Counter (multi-sets)
------------- Python Object Oriented Programming (OOP)
-
------------- Classes
+✅ Counter (multi-sets)
+✅ Python Object Oriented Programming (OOP)
+✅ Classes
+✅ Instance, Class and Static Methods
+✅ Single Inheritance
+✅ Exceptions
 Methods and Binding
------------- Instance, Class and Static Methods
 Properties
 Property Decorators
-Single Inheritance
 Slots
 Descriptors
-Enumerations
------------- Exceptions
+✅ Enumerations
 
-----------------------------------
 
 Advanced decorator applications such as memoization and single dispatch generic functions
 Use and understand Python's complex Module and Package system
@@ -40,4 +38,6 @@ Serialization and Deserialization
 JSON serialization/deserialization
 Intro to JSONSchema, Marshmallow, PyYaml and Serpy 3rd party libraries
 
+List vs array
 
+list, tuple, dict, set

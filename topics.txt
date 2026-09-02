@@ -23,7 +23,11 @@ Encapsulation (public, protected and private members/methods, single/double unde
 Abstraction
 
 
-
+creating virtual environment
+format method
+type hinting
+walrus operator
+file handling
 
 multi/single threading
 new/init dunder_methods
