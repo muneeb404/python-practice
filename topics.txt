@@ -20,6 +20,7 @@ Objects (instance of class, object attributes)
 Inheritance (super(), method overriding, single, multiple, multi-level, hierarchical & hybrid, diamond problems)
 MRO (method resolution order, c3 linearization )
 Encapsulation (public, protected and private members/methods, single/double underscore) 
+Abstraction
 
 
 

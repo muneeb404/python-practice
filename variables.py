@@ -12,7 +12,23 @@ print(True == 1)              # True
 print(False == 0)             # True
 
 # class bool(int): 
-# (conceptually — this is how CPython models it)
+#       (conceptually — this is how CPython models it)
+
+# Truthy and falsy values
+#       False, None, 0, 0.0, 0j, '', [], (), {}, set(), range(0) ------------------ Falsy Values
+#       Everything else is considered True ---------------------------------------- Truthy Values
+
+# ALL and ANY functions are used to check the truthiness of elements in an iterable (like a list or tuple).
+#       all(iterable) returns True if all elements in the iterable are truthy, otherwise it returns False.
+#       any(iterable) returns True if at least one element in the iterable is truthy, otherwise it returns False.
+
+# isInstance() function 
+#       is used to check if an object is an instance of a specific class or a subclass thereof.
+print(isinstance(True, bool))  # True
+
+
+
+
 
 
 # Complex numbers — complex
