@@ -14,21 +14,21 @@
 ✅ Generator functions
 ✅ Generator expressions
 ✅ List comprehensions with generator expressions
-Hash Tables and Hash Functions
-Python's implementation of hash tables
-OrderedDict and Python3.6+ equivalences
+✅ OrderedDict and Python3.6+ equivalences
 ✅ Counter (multi-sets)
 ✅ Python Object Oriented Programming (OOP)
 ✅ Classes
 ✅ Instance, Class and Static Methods
 ✅ Single Inheritance
 ✅ Exceptions
+✅ Enumerations
+Hash Tables and Hash Functions
+Python's implementation of hash tables
 Methods and Binding
 Properties
 Property Decorators
 Slots
 Descriptors
-✅ Enumerations
 
 
 Advanced decorator applications such as memoization and single dispatch generic functions
