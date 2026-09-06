@@ -7,17 +7,13 @@ randomDictionary = {
   "age": 30,
   "city": "New York"
 }
-a = {"x": 1, "y": 2}
-print(a)
-
-# this is another way to create a dictionary using the dict() constructor
-b = dict(name="Sam", age=20)
-print(b)
 
 print(randomDictionary)  # Output: {'name': 'John', 'age': 30, 'city': 'New York'}
 print(randomDictionary.keys())  # Output: dict_keys(['name', 'age', 'city'])
 print(randomDictionary.values())  # Output: dict_values(['John', 30, 'New York'])
 
+a = {"x": 1, "y": 2}
+print(a)
 
 # A dictionary can also be created using dict() function.
 bi = dict(name="Sam", age=20)
@@ -48,3 +44,22 @@ dic = {
     }
 }
 print(dic["student"]["name"])
+
+
+
+# How to Get List of all keys in a Dictionary?
+
+extract_keys_using_list = list(randomDictionary.keys())
+extract_keys_using_list_2 = list(randomDictionary)
+
+using_iterable_unpack_operator = [*randomDictionary.keys()]
+
+using_keys_function = randomDictionary.keys()
+*using_keys_function_with_unpack, = randomDictionary.keys()
+
+
+print(extract_keys_using_list)
+print(extract_keys_using_list_2)
+print(using_iterable_unpack_operator)
+print(using_keys_function)
+print(using_keys_function_with_unpack)

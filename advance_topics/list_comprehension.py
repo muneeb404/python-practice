@@ -20,3 +20,9 @@ unique_starting_letters = {word[0].upper() for word in words}
 print(unique_starting_letters)
 print(type(unique_starting_letters))
 
+# TERNARY OPERATOR
+# SYNTAX: [ (if-true) if (condition) else (if-false) ]
+
+discount = 10
+result = 5 if discount < 11 else 15
+print(result)

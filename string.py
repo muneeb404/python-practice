@@ -34,3 +34,12 @@ stringWithSpaces = "Hello,  World!"
 print(stringWithSpaces)
 print(stringWithSpaces.find("  "))  
 print(stringWithSpaces.replace("  ", " "))  # Output: 'Hello, World!'
+
+name = 'Muneeb'
+role = 'Python Developer'
+
+#How To Use f-string
+print(f"Hello, My name is {name} and I'm {role}")
+
+#How To Use format Operator
+print(("Hello, My name is {} and I'm {}").format(name,role))
