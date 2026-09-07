@@ -25,4 +25,4 @@ while True:
 foods = []
 while (f := input("What food do you like? (type 'quit' to stop): ")) != "quit":
     foods.append(f)
-
+print("You like the following foods:", foods)
