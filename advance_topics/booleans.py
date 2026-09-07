@@ -34,6 +34,7 @@ print(False == 0)             # True
 #       all(iterable) returns True if all elements in the iterable are truthy, otherwise it returns False.
 #       any(iterable) returns True if at least one element in the iterable is truthy, otherwise it returns False.
 
+
 # isInstance() function 
 #       is used to check if an object is an instance of a specific class or a subclass thereof.
 print(isinstance(True, bool))  # True

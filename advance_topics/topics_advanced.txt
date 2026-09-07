@@ -7,7 +7,7 @@
 ✅ Understand Python's compile-time and run-time and how this affects your code
 ✅ Iterables and the iterable protocol
 ✅ Iterators and the iterator protocol
-✅ List comprehensions and their relation to closures
+✅ List comprehensions and their relation to closures - lambda early, late binding
 ✅ Dictionaries and Sets
 ✅ Sequence Types and the sequence protocol
 ✅ Context managers

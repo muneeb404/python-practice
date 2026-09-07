@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "description": "my task is to do serializa",
+        "priority": "High",
+        "due_date": "",
+        "completed": false
+    },
+    {
+        "id": 2,
+        "description": "secondly i want to learn the concept of chain map",
+        "priority": "Low",
+        "due_date": "",
+        "completed": true
+    },
+    {
+        "id": 3,
+        "description": "i want to do the acrud tasks",
+        "priority": "Medium",
+        "due_date": "",
+        "completed": false
+    }
+]
