@@ -2,8 +2,8 @@ from constant import *
 from tabulate import tabulate
 
 class SudokuGame:
-  def __init__(self):
-    self.matrix = MATRIX_GRID
+  def __init__(self, gameLevel):
+    self.matrix = gameLevel
     self.solvedMatrix = SOLVED_MATRIX_GRID
     self.rowInput = None
     self.colInput = None
@@ -47,7 +47,7 @@ class SudokuGame:
 
   def getUserInput(self):
     row_index    = self.checkValidInput("\nEnter Row (1-9): ")
-    column_index = self.checkValidInput("\nEnter Row (1-9): ")
+    column_index = self.checkValidInput("\nEnter Column (1-9): ")
     self.rowInput = row_index - 1
     self.colInput = column_index - 1
 

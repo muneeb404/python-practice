@@ -3,7 +3,8 @@ from helper import *
 
 if __name__ == '__main__':
   displayIntro()
-  game = SudokuGame()
+  gameLevel = checkLevel()
+  game = SudokuGame(gameLevel)
   print(game)
   while game.matrix != game.solvedMatrix:
     game.run()
