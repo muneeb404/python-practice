@@ -6,6 +6,9 @@ if __name__ == '__main__':
   gameLevel = checkLevel()
   game = SudokuGame(gameLevel)
   print(game)
-  while game.matrix != game.solvedMatrix:
-    game.run()
-  print("Congrats! You Won.")
+  
+  while game.resultHandler():
+    row, col, num = getUserInput()
+    game.inputHandler(row, col, num)
+    handleMoveFeedback(game)
+  print("\n\nCongrats! You Won.\n\n")

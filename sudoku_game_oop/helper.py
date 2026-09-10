@@ -31,3 +31,36 @@ def checkLevel():
     return HARD_MATRIX_GRID
   else:
     return EASY_MATRIX_GRID
+
+def checkValidInput(inputText, minValue = 1, maxValue = 9):
+  while True:
+    try:
+      userValue = int(input(inputText))
+      if minValue <= userValue <= maxValue:
+        return userValue
+      print("\nInvalid input! Please add a valid input between 1 to 9 number")
+    except ValueError: 
+      print("\nInvalid input! Please enter a valid number.")
+
+def getUserInput():
+  row_index    = checkValidInput("\nEnter Row (1-9): ")
+  column_index = checkValidInput("\nEnter Column (1-9): ")
+  rowInput = row_index - 1
+  colInput = column_index - 1
+
+  numInput = checkValidInput("\nEnter Number (1-9): ")
+  print(f"\nYou selected the Row-{row_index}, Column-{column_index} \nand The Number is {numInput}")
+  return rowInput, colInput, numInput
+
+def handleMoveFeedback(game):
+  if not game.isValueEmpty():
+    print("\nThe selected cell is already filled. Please choose an empty cell.")
+    return 
+  
+  if game.checkResult():
+    print("\nCorrect Move! The number has been placed in the selected cell.")
+    print("\nThe updated Sudoku matrix is:\n")
+    print(game)
+  else:
+    print("\nIncorrect Move! The number does not match the solution for the selected cell.")
+    
