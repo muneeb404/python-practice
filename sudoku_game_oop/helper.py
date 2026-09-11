@@ -1,12 +1,12 @@
-from constant import *
+from constant import (EASY_MATRIX_GRID, MEDIUM_MATRIX_GRID, HARD_MATRIX_GRID, MIN_VALUE, MAX_VALUE)
 
-def displayIntro():
+def display_intro() -> None:
   dashLine = "-" * 38
   starLine = "*" * 38
   introStr = f"\n{dashLine}\n{starLine}\n\n        WELCOME TO SUDOKU GAME        \n\n{starLine}\n{dashLine}\n"
   print(introStr)
 
-def gameLevel():
+def get_game_level() -> int:
   print("\nSelect Game Level:\n")
   print("1. Easy")
   print("2. Medium")
@@ -21,8 +21,8 @@ def gameLevel():
     except ValueError:
       print("Invalid input! Please enter a valid number.")
 
-def checkLevel():
-  level = gameLevel()
+def check_level() -> list[list[int]]:
+  level = get_game_level()
   if level == 1:
     return EASY_MATRIX_GRID
   elif level == 2:
@@ -32,17 +32,17 @@ def checkLevel():
   else:
     return EASY_MATRIX_GRID
 
-def checkValidInput(inputText, minValue = 1, maxValue = 9):
+def checkValidInput(inputText, minValue = MIN_VALUE, maxValue = MAX_VALUE):
   while True:
     try:
       userValue = int(input(inputText))
       if minValue <= userValue <= maxValue:
         return userValue
-      print("\nInvalid input! Please add a valid input between 1 to 9 number")
+      print(f"\nInvalid input! Please add a valid input between {MIN_VALUE} to {MAX_VALUE} number")
     except ValueError: 
-      print("\nInvalid input! Please enter a valid number.")
+      print(f"\nInvalid input! Please enter a valid number between {MIN_VALUE} and {MAX_VALUE}.")
 
-def getUserInput():
+def getUserInput() -> tuple[int, int, int]:
   row_index    = checkValidInput("\nEnter Row (1-9): ")
   column_index = checkValidInput("\nEnter Column (1-9): ")
   rowInput = row_index - 1
@@ -52,7 +52,7 @@ def getUserInput():
   print(f"\nYou selected the Row-{row_index}, Column-{column_index} \nand The Number is {numInput}")
   return rowInput, colInput, numInput
 
-def handleMoveFeedback(game):
+def handle_move_feedback(game):
   if not game.isValueEmpty():
     print("\nThe selected cell is already filled. Please choose an empty cell.")
     return 

@@ -1,6 +1,5 @@
-from constant import *
+from constant import (SOLVED_MATRIX_GRID, EMPTY_CELL)
 from tabulate import tabulate
-from helper import *
 class SudokuGame:
   def __init__(self, gameLevel):
     self.__matrix = gameLevel
@@ -12,26 +11,8 @@ class SudokuGame:
   def __str__(self):
     return tabulate(self.__matrix, tablefmt="fancy_grid")
 
-  def getRowInput(self):
-    return self.__rowInput
-  
-  def setRowInput(self, rowInput):
-    self.__rowInput = rowInput
-
-  def getColInput(self):
-    return self.__colInput
-  
-  def setColInput(self, colInput):
-    self.__colInput = colInput
-
-  def getNumInput(self):
-    return self.__numInput
-  
-  def setNumInput(self, numInput):
-    self.__numInput = numInput
-
   def isValueEmpty(self):
-    if self.__matrix[self.__rowInput][self.__colInput] == " ":
+    if self.__matrix[self.__rowInput][self.__colInput] == EMPTY_CELL:
       return True
     return False
 

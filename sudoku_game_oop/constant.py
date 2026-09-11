@@ -1,3 +1,7 @@
+EMPTY_CELL = " "
+MIN_VALUE = 1
+MAX_VALUE = 9
+
 EASY_MATRIX_GRID = [
   [" ",7,6," ",4,3,1," ",2],
   [5," ",3,2," ",9,7,6," "],
