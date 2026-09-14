@@ -89,5 +89,17 @@ def show_admin_menu() -> None:
 def show_player_menu() -> None:
   print ("\nPlay like a legend\n")
 
+def admin_mode_input():
+  print("\nWhich Mode you want to Update?\n1. Easy\n2. Medium\n3. Hard\n\n")
+  admin_input = int(input("Enter the mode you want to update (1 to 3): "))
+  
+  if admin_input == 1:
+    print("EASY mode selected")
+  elif admin_input == 2:
+    print("MEDIUM mode selected")
+  elif admin_input == 3:
+    print("HARD mode selected")
+
 def update_process():
-  print("UPDATE PROCESS STARTED")
+  print("\nUPDATE PROCESS STARTED\n")
+  admin_mode_input()
