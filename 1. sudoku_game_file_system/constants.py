@@ -1,6 +1,7 @@
 EMPTY_CELL = " "
 MIN_VALUE = 1
 MAX_VALUE = 9
+WELCOME_MSG = "        WELCOME TO SUDOKU GAME        "
 
 EASY_MATRIX_GRID = [
   [" ",7,6," ",4,3,1," ",2],

@@ -1,9 +1,9 @@
-from constants import (EASY_MATRIX_GRID, MEDIUM_MATRIX_GRID, HARD_MATRIX_GRID, MIN_VALUE, MAX_VALUE)
+from constants import (EASY_MATRIX_GRID, MEDIUM_MATRIX_GRID, HARD_MATRIX_GRID, MIN_VALUE, MAX_VALUE, WELCOME_MSG)
 
-def display_intro() -> None:
+def display_intro(inner_text = WELCOME_MSG) -> None:
   dashLine = "-" * 38
   starLine = "*" * 38
-  introStr = f"\n{dashLine}\n{starLine}\n\n        WELCOME TO SUDOKU GAME        \n\n{starLine}\n{dashLine}\n"
+  introStr = f"\n{dashLine}\n{starLine}\n\n{inner_text}\n\n{starLine}\n{dashLine}\n"
   print(introStr)
 
 def get_game_level() -> int:
@@ -66,6 +66,7 @@ def handle_move_feedback(game):
 
 def user_details_input() -> tuple[str, str]:
   try:
+    display_intro("        ENTER YOUR CREDENTIALS        ")
     username = input("Enter your username: ")
     password = input("Enter your password: ")
 
@@ -92,7 +93,7 @@ def show_player_menu() -> None:
 def admin_mode_input():
   print("\nWhich Mode you want to Update?\n1. Easy\n2. Medium\n3. Hard\n\n")
   admin_input = int(input("Enter the mode you want to update (1 to 3): "))
-  
+
   if admin_input == 1:
     print("EASY mode selected")
   elif admin_input == 2:

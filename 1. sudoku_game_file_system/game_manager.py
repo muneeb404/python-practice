@@ -19,17 +19,18 @@ def player_process():
 def admin_process():
   show_admin_menu()
   admin_select = admin_choice()
+  
   if admin_select == "play":
     display_intro()
     get_game_level = check_level()
     game = SudokuGame(get_game_level)
     print(game)
-    
     while game.resultHandler():
       row, col, num = getUserInput()
       game.inputHandler(row, col, num)
       handle_move_feedback(game)
     print("\n\nCongrats! You Won.\n\n")
+
   elif admin_select == "update":
     update_process()
   else:
