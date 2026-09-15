@@ -1,5 +1,4 @@
 from sudoku_game import SudokuGame
-# from auth import User
 from helper import (admin_choice, show_player_menu, show_admin_menu, update_process,
                     display_intro, check_level, getUserInput, handle_move_feedback, remove_random_spaces)
 from tabulate import tabulate
@@ -42,7 +41,7 @@ def admin_process():
       updated_matrix = remove_random_spaces(matrix, 40)
     elif admin_file_input == 3:
       updated_matrix = remove_random_spaces(matrix, 51)
-  
+
     print(tabulate(updated_matrix, tablefmt="fancy_grid"))
 
   else:

@@ -1,7 +1,23 @@
-from constants import (EASY_MATRIX_GRID, MEDIUM_MATRIX_GRID, HARD_MATRIX_GRID, MIN_VALUE, MAX_VALUE, WELCOME_MSG)
+from constants import (MIN_VALUE, MAX_VALUE, WELCOME_MSG)
+from games.current import (EASY_MATRIX_GRID, MEDIUM_MATRIX_GRID, HARD_MATRIX_GRID, EMPTY_SPACES_FOR_EASY, EMPTY_SPACES_FOR_MEDIUM, EMPTY_SPACES_FOR_HARD)
 import os
 from tabulate import tabulate
 import random
+
+def remove_random_spaces(grid, empty_cells=40):
+  cells = [(r, c) for r in range(9) for c in range(9)]
+
+  random.shuffle(cells)
+
+  for i in range(empty_cells):
+    r, c = cells[i]
+    grid[r][c] = " "
+
+  return grid
+
+EASY_MATRIX_GRID = remove_random_spaces(EASY_MATRIX_GRID, EMPTY_SPACES_FOR_EASY)
+MEDIUM_MATRIX_GRID = remove_random_spaces(MEDIUM_MATRIX_GRID, EMPTY_SPACES_FOR_MEDIUM)
+HARD_MATRIX_GRID = remove_random_spaces(HARD_MATRIX_GRID, EMPTY_SPACES_FOR_HARD)
 
 def display_intro(inner_text = WELCOME_MSG) -> None:
   dashLine = "-" * 38
@@ -104,23 +120,12 @@ def getFileMatrix(path):
 
     return updated_matrix
 
-def remove_random_spaces(grid, empty_cells=40):
-  cells = [(r, c) for r in range(9) for c in range(9)]
-
-  random.shuffle(cells)
-
-  for i in range(empty_cells):
-    r, c = cells[i]
-    grid[r][c] = " "
-
-  return grid
-
 
 def update_process():
   print("\nUPDATE PROCESS STARTED\n")
   print("\nWhich Mode you want to Update?\n1. Easy\n2. Medium\n3. Hard\n\n")
   try:
-    admin_input = int(input("Enter the mode you want to update (1 to 3): "))
+    admin_mode_input = int(input("Enter the mode you want to update (1 to 3): "))
   except ValueError as e:
     print(e)
 
@@ -129,7 +134,7 @@ def update_process():
     2: "1. sudoku_game_file_system/games/medium",
     3: "1. sudoku_game_file_system/games/hard"
   }
-  target_folder = folder_map[admin_input]
+  target_folder = folder_map[admin_mode_input]
 
   if not os.path.exists(target_folder):
     print(f"FOLDER NOT EXISTS {target_folder}")
@@ -154,7 +159,7 @@ def update_process():
     matrix = getFileMatrix(final_path)
     # print(tabulate(matrix, tablefmt="fancy_grid"))
     # print(matrix)
-    return matrix, admin_file_input
+    return matrix, admin_mode_input
     # if admin_file_input == 1:
     #   return remove_random_spaces(matrix, 30)
     # elif admin_file_input == 2:
