@@ -1,4 +1,7 @@
 from constants import (EASY_MATRIX_GRID, MEDIUM_MATRIX_GRID, HARD_MATRIX_GRID, MIN_VALUE, MAX_VALUE, WELCOME_MSG)
+import os
+from tabulate import tabulate
+import random
 
 def display_intro(inner_text = WELCOME_MSG) -> None:
   dashLine = "-" * 38
@@ -90,17 +93,73 @@ def show_admin_menu() -> None:
 def show_player_menu() -> None:
   print ("\nPlay like a legend\n")
 
-def admin_mode_input():
-  print("\nWhich Mode you want to Update?\n1. Easy\n2. Medium\n3. Hard\n\n")
-  admin_input = int(input("Enter the mode you want to update (1 to 3): "))
+def getFileMatrix(path):
+    updated_matrix = []
+    with open(path, "r") as f:
+        for line in f:
+            row = line.strip().split(',')
+            row = [int(num) for num in row if num.strip()]
+            if row: 
+                updated_matrix.append(row)
 
-  if admin_input == 1:
-    print("EASY mode selected")
-  elif admin_input == 2:
-    print("MEDIUM mode selected")
-  elif admin_input == 3:
-    print("HARD mode selected")
+    return updated_matrix
+
+def remove_random_spaces(grid, empty_cells=40):
+  cells = [(r, c) for r in range(9) for c in range(9)]
+
+  random.shuffle(cells)
+
+  for i in range(empty_cells):
+    r, c = cells[i]
+    grid[r][c] = " "
+
+  return grid
+
 
 def update_process():
   print("\nUPDATE PROCESS STARTED\n")
-  admin_mode_input()
+  print("\nWhich Mode you want to Update?\n1. Easy\n2. Medium\n3. Hard\n\n")
+  try:
+    admin_input = int(input("Enter the mode you want to update (1 to 3): "))
+  except ValueError as e:
+    print(e)
+
+  folder_map = {
+    1: "1. sudoku_game_file_system/games/easy",
+    2: "1. sudoku_game_file_system/games/medium",
+    3: "1. sudoku_game_file_system/games/hard"
+  }
+  target_folder = folder_map[admin_input]
+
+  if not os.path.exists(target_folder):
+    print(f"FOLDER NOT EXISTS {target_folder}")
+    return None
+    
+  files_list = [f for f in os.listdir(target_folder) if f.endswith(".csv")]
+
+  print("files list are : ", files_list)
+
+  for i, items in enumerate(files_list, start=1):
+    print(f"{i}. {items}")
+
+  try:
+    admin_file_input = int(input("Enter the File Number you want to update with current: "))
+  except ValueError as e:
+    print(e)
+  
+  if 1 <= admin_file_input <= len(files_list):
+    selected_files = files_list[admin_file_input - 1]
+    final_path = os.path.join(target_folder, selected_files)
+    # print(final_path)
+    matrix = getFileMatrix(final_path)
+    # print(tabulate(matrix, tablefmt="fancy_grid"))
+    # print(matrix)
+    return matrix, admin_file_input
+    # if admin_file_input == 1:
+    #   return remove_random_spaces(matrix, 30)
+    # elif admin_file_input == 2:
+    #   return remove_random_spaces(matrix, 40)
+    # elif admin_file_input == 3:
+    #   return remove_random_spaces(matrix, 51)
+  else:
+      return
