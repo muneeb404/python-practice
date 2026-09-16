@@ -1,48 +1,38 @@
 from sudoku_game import SudokuGame
 from helper import (admin_choice, show_player_menu, show_admin_menu, update_process,
-                    display_intro, check_level, getUserInput, handle_move_feedback, remove_random_spaces)
-from tabulate import tabulate
+                    display_intro, check_level, get_user_input, handle_move_feedback, update_current_matrix)
 
 
-def player_process():
-  show_player_menu()
+def run_sudoku_game():
   display_intro()
-  get_game_level = check_level()
-  game = SudokuGame(get_game_level)
+  get_matrix, get_solved_matrix = check_level()
+  game = SudokuGame(get_matrix, get_solved_matrix)
   print(game)
   
   while game.resultHandler():
-    row, col, num = getUserInput()
+    row, col, num = get_user_input()
     game.inputHandler(row, col, num)
     handle_move_feedback(game)
   print("\n\nCongrats! You Won.\n\n")
 
+def player_process():
+  show_player_menu()
+  run_sudoku_game()
+
 def admin_process():
-  show_admin_menu()
-  admin_select = admin_choice()
+  admin_select = ""
+  while(1):
+    show_admin_menu()
+    admin_select = admin_choice()
 
-  if admin_select == "play":
-    display_intro()
-    get_game_level = check_level()
-    game = SudokuGame(get_game_level)
-    print(game)
-    while game.resultHandler():
-      row, col, num = getUserInput()
-      game.inputHandler(row, col, num)
-      handle_move_feedback(game)
-    print("\n\nCongrats! You Won.\n\n")
+    if admin_select == "play":
+      run_sudoku_game()
 
-  elif admin_select == "update":
-    matrix, admin_file_input = update_process()
-
-    if admin_file_input == 1:
-      updated_matrix = remove_random_spaces(matrix, 30)
-    elif admin_file_input == 2:
-      updated_matrix = remove_random_spaces(matrix, 40)
-    elif admin_file_input == 3:
-      updated_matrix = remove_random_spaces(matrix, 51)
-
-    print(tabulate(updated_matrix, tablefmt="fancy_grid"))
-
-  else:
-    print("Invalid choice")
+    elif admin_select == "update":
+      matrix, admin_mode_input = update_process()
+      update_current_matrix(matrix, admin_mode_input)
+    
+    elif admin_select == "exit":
+      break
+    else:
+      print("Invalid choice")

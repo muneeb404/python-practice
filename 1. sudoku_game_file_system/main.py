@@ -1,5 +1,5 @@
 from sudoku_game import SudokuGame
-from auth import User
+from auth_user import User
 from helper import (user_details_input)
 from game_manager import (player_process, admin_process)
 

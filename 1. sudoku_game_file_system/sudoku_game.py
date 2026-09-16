@@ -1,9 +1,9 @@
-from constants import (SOLVED_MATRIX_GRID, EMPTY_CELL)
+from constants import (EMPTY_CELL)
 from tabulate import tabulate
 class SudokuGame:
-  def __init__(self, gameLevel):
-    self.__matrix = gameLevel
-    self.__solvedMatrix = SOLVED_MATRIX_GRID
+  def __init__(self, matrix, solved_matrix):
+    self.__matrix = matrix
+    self.__solvedMatrix = solved_matrix
     self.__rowInput = None
     self.__colInput = None
     self.__numInput = None

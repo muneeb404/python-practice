@@ -1,8 +1,7 @@
-from constants import (MIN_VALUE, MAX_VALUE, WELCOME_MSG)
-from games.current import (EASY_MATRIX_GRID, MEDIUM_MATRIX_GRID, HARD_MATRIX_GRID, EMPTY_SPACES_FOR_EASY, EMPTY_SPACES_FOR_MEDIUM, EMPTY_SPACES_FOR_HARD)
+from constants import (MIN_VALUE, MAX_VALUE, WELCOME_MSG, EMPTY_SPACES_FOR_EASY, EMPTY_SPACES_FOR_MEDIUM, EMPTY_SPACES_FOR_HARD)
 import os
-from tabulate import tabulate
 import random
+import csv
 
 def remove_random_spaces(grid, empty_cells=40):
   cells = [(r, c) for r in range(9) for c in range(9)]
@@ -15,9 +14,37 @@ def remove_random_spaces(grid, empty_cells=40):
 
   return grid
 
-EASY_MATRIX_GRID = remove_random_spaces(EASY_MATRIX_GRID, EMPTY_SPACES_FOR_EASY)
-MEDIUM_MATRIX_GRID = remove_random_spaces(MEDIUM_MATRIX_GRID, EMPTY_SPACES_FOR_MEDIUM)
-HARD_MATRIX_GRID = remove_random_spaces(HARD_MATRIX_GRID, EMPTY_SPACES_FOR_HARD)
+def get_file_matrix(path) -> list[list[int]]:
+  matrix = []
+  with open(path, "r") as f:
+      for line in f:
+          row = line.strip().split(',')
+          row = [int(num) for num in row if num.strip()]
+          if row: 
+              matrix.append(row)
+
+  return matrix
+
+def get_current_matrix(mode):
+  if mode == "easy":
+    matrix = get_file_matrix("1. sudoku_game_file_system/games/current/current_easy.csv")
+    return matrix
+  elif mode == "medium":
+    matrix = get_file_matrix("1. sudoku_game_file_system/games/current/current_medium.csv")
+    return matrix
+  elif mode == "hard":
+    matrix = get_file_matrix("1. sudoku_game_file_system/games/current/current_hard.csv")
+    return matrix
+  else:
+    print("ERRRORRRORRORR")
+
+EASY_MATRIX_GRID = remove_random_spaces(get_current_matrix("easy"), EMPTY_SPACES_FOR_EASY)
+MEDIUM_MATRIX_GRID = remove_random_spaces(get_current_matrix("medium"), EMPTY_SPACES_FOR_MEDIUM)
+HARD_MATRIX_GRID = remove_random_spaces(get_current_matrix("hard"), EMPTY_SPACES_FOR_HARD)
+
+SOLVED_EASY_MATRIX_GRID = get_current_matrix("easy")
+SOLVED_MEDIUM_MATRIX_GRID = get_current_matrix("medium")
+SOLVED_HARD_MATRIX_GRID = get_current_matrix("hard") 
 
 def display_intro(inner_text = WELCOME_MSG) -> None:
   dashLine = "-" * 38
@@ -43,15 +70,15 @@ def get_game_level() -> int:
 def check_level() -> list[list[int]]:
   level = get_game_level()
   if level == 1:
-    return EASY_MATRIX_GRID
+    return EASY_MATRIX_GRID, SOLVED_EASY_MATRIX_GRID
   elif level == 2:
-    return MEDIUM_MATRIX_GRID
+    return MEDIUM_MATRIX_GRID, SOLVED_MEDIUM_MATRIX_GRID
   elif level == 3:
-    return HARD_MATRIX_GRID
+    return HARD_MATRIX_GRID, SOLVED_HARD_MATRIX_GRID
   else:
     return EASY_MATRIX_GRID
 
-def checkValidInput(inputText, minValue = MIN_VALUE, maxValue = MAX_VALUE):
+def check_valid_input(inputText, minValue = MIN_VALUE, maxValue = MAX_VALUE):
   while True:
     try:
       userValue = int(input(inputText))
@@ -61,13 +88,13 @@ def checkValidInput(inputText, minValue = MIN_VALUE, maxValue = MAX_VALUE):
     except ValueError: 
       print(f"\nInvalid input! Please enter a valid number between {MIN_VALUE} and {MAX_VALUE}.")
 
-def getUserInput() -> tuple[int, int, int]:
-  row_index    = checkValidInput("\nEnter Row (1-9): ")
-  column_index = checkValidInput("\nEnter Column (1-9): ")
+def get_user_input() -> tuple[int, int, int]:
+  row_index    = check_valid_input("\nEnter Row (1-9): ")
+  column_index = check_valid_input("\nEnter Column (1-9): ")
   rowInput = row_index - 1
   colInput = column_index - 1
 
-  numInput = checkValidInput("\nEnter Number (1-9): ")
+  numInput = check_valid_input("\nEnter Number (1-9): ")
   print(f"\nYou selected the Row-{row_index}, Column-{column_index} \nand The Number is {numInput}")
   return rowInput, colInput, numInput
 
@@ -102,24 +129,14 @@ def admin_choice() -> str:
     return "play"
   elif admin_input == 2: 
     return "update"
+  elif admin_input == 3: 
+    return "exit"
 
 def show_admin_menu() -> None:
-  print ("\nAdmin you rocks\n\nWhat you want to do?\n1. Play the Game\n2. Update the Game\n")
+  print ("\nAdmin you rocks\n\nWhat you want to do?\n1. Play the Game\n2. Update the Game\n3. Exit")
 
 def show_player_menu() -> None:
   print ("\nPlay like a legend\n")
-
-def getFileMatrix(path):
-    updated_matrix = []
-    with open(path, "r") as f:
-        for line in f:
-            row = line.strip().split(',')
-            row = [int(num) for num in row if num.strip()]
-            if row: 
-                updated_matrix.append(row)
-
-    return updated_matrix
-
 
 def update_process():
   print("\nUPDATE PROCESS STARTED\n")
@@ -155,16 +172,32 @@ def update_process():
   if 1 <= admin_file_input <= len(files_list):
     selected_files = files_list[admin_file_input - 1]
     final_path = os.path.join(target_folder, selected_files)
-    # print(final_path)
-    matrix = getFileMatrix(final_path)
-    # print(tabulate(matrix, tablefmt="fancy_grid"))
-    # print(matrix)
+    
+    matrix = get_file_matrix(final_path)
+
     return matrix, admin_mode_input
-    # if admin_file_input == 1:
-    #   return remove_random_spaces(matrix, 30)
-    # elif admin_file_input == 2:
-    #   return remove_random_spaces(matrix, 40)
-    # elif admin_file_input == 3:
-    #   return remove_random_spaces(matrix, 51)
   else:
       return
+
+def update_current_matrix(matrix, admin_mode_input):
+  try:
+    if admin_mode_input == 1:
+      with open('1. sudoku_game_file_system/games/current/current_easy.csv', 'w', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerows(matrix)  
+      print("PROCESS OF UPDATING THE EASY MATRIX COMPLETED")
+
+    elif admin_mode_input == 2:
+      with open('1. sudoku_game_file_system/games/current/current_medium.csv', 'w', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerows(matrix)  
+      print("PROCESS OF UPDATING THE MEDIUM MATRIX COMPLETED")
+
+    elif admin_mode_input == 3:
+      with open('1. sudoku_game_file_system/games/current/current_hard.csv', 'w', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerows(matrix)  
+      print("PROCESS OF UPDATING THE HARD MATRIX COMPLETED")
+      
+  except Exception as e:
+    print(f"Error is: {e}")
