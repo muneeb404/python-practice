@@ -1,7 +1,7 @@
 haseeb, haseeb123, admin
-muneeb, muneeb123, admin
+muneeb, muneeb, admin
 
-ali, ali123, player
+ali, ali, player
 talha, talha123, player
 shaheer, shaheer123, player
 saad, saad123, player
