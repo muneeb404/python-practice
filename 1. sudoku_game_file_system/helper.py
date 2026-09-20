@@ -54,15 +54,15 @@ def matrix_handler(mode):
     }
 	try:
 		matrix = get_file_matrix(file_map[mode])
-		print(tabulate(matrix, tablefmt="fancy_grid" ))
+		# print(tabulate(matrix, tablefmt="fancy_grid" ))
 		if(not is_valid_sudoku_solution(matrix)):
 			raise ValueError(f"MATRIX NOT VALID. this {mode} matrix is not valid.") 
 
 		solved_matrix = [row[:] for row in matrix]
-		matrix_with_spaces = remove_random_spaces(solved_matrix, empty_map[mode])
-		print(tabulate(solved_matrix, tablefmt="fancy_grid" ))
+		matrix_with_spaces = remove_random_spaces([row[:] for row in matrix], empty_map[mode])
+		# print(tabulate(solved_matrix, tablefmt="fancy_grid" ))
 
-		return matrix, matrix_with_spaces
+		return matrix_with_spaces, solved_matrix
 	except Exception as e:
 		print(f"The Easy level Matrix is not VALID. Found internal error on matrix validation. Error is: {e}")
 	
@@ -201,6 +201,11 @@ def update_process():
 	2: "1. sudoku_game_file_system/games/medium",
 	3: "1. sudoku_game_file_system/games/hard"
 	}
+	empty_map = {
+	1: EMPTY_SPACES_FOR_EASY,
+	2: EMPTY_SPACES_FOR_MEDIUM,
+	3: EMPTY_SPACES_FOR_HARD
+	}
 	target_folder = folder_map[admin_mode_input]
 
 	if not os.path.exists(target_folder):
@@ -223,32 +228,37 @@ def update_process():
 		selected_files = files_list[admin_file_input - 1]
 		final_path = os.path.join(target_folder, selected_files)
 
-		matrix = get_file_matrix(final_path)
+		solved_matrix = get_file_matrix(final_path)
 
-		return matrix, admin_mode_input
+		if not is_valid_sudoku_solution(solved_matrix):
+			print(f"\n[ERROR]: '{selected_files}' is not valid Sudoku. Update cancelled")
+			return None
+		
+		puzzle_matrix = remove_random_spaces([row[:] for row in solved_matrix], empty_map[admin_mode_input])
+
+		return puzzle_matrix, solved_matrix, admin_mode_input
 	else:
 		return
 
-def update_current_matrix(matrix, admin_mode_input):
+def update_current_matrix(solved_matrix, admin_mode_input):
 	try:
 		if admin_mode_input == 1:
 			with open('1. sudoku_game_file_system/games/current/current_easy.csv', 'w', newline='') as f:
 				writer = csv.writer(f)
-				writer.writerows(matrix)  
+				writer.writerows(solved_matrix)
 				print("\nPROCESS OF UPDATING THE EASY MATRIX COMPLETED")
 
 		elif admin_mode_input == 2:
 			with open('1. sudoku_game_file_system/games/current/current_medium.csv', 'w', newline='') as f:
 				writer = csv.writer(f)
-				writer.writerows(matrix)  
+				writer.writerows(solved_matrix)
 				print("\nPROCESS OF UPDATING THE MEDIUM MATRIX COMPLETED")
 
 		elif admin_mode_input == 3:
 			with open('1. sudoku_game_file_system/games/current/current_hard.csv', 'w', newline='') as f:
 				writer = csv.writer(f)
-				writer.writerows(matrix)  
+				writer.writerows(solved_matrix)
 				print("\nPROCESS OF UPDATING THE HARD MATRIX COMPLETED")
-		
+
 	except Exception as e:
 		print(f"Error is: {e}")
-

@@ -30,8 +30,12 @@ def admin_process():
 		admin_select = admin_choice()
 
 		if admin_select == "update":
-			current_matrix, admin_mode_input = update_process()
-			current_solved = update_current_matrix(current_matrix, admin_mode_input)
+			result = update_process()
+			if result is None:
+				print("Error occurs the update process is failed.") 
+				
+			current_matrix, current_solved, admin_mode_input = result
+			update_current_matrix(current_solved, admin_mode_input)
 			is_matrix_updated = True
 			print("\nBoard updated successfully! You can now select 'play' to test it.\n")
 
