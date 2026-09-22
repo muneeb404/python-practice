@@ -1,10 +1,9 @@
 from constants import (MIN_VALUE, MAX_VALUE, WELCOME_MSG, EMPTY_SPACES_FOR_EASY, EMPTY_SPACES_FOR_MEDIUM, EMPTY_SPACES_FOR_HARD)
-import os
-import random
-import csv
 from sudoku_validator import is_valid_sudoku_solution
 import readchar
-from tabulate import tabulate
+import random
+import csv
+import os
 
 # for automatically input
 def input_auto_enter(input_string):
@@ -39,7 +38,7 @@ def get_file_matrix(path) -> list[list[int]]:
                 matrix.append(row)
     return matrix
 
-# 
+# for valdiate matrix and generating empty space matrix
 def matrix_handler(mode):
 	file_map = {
         "easy": "1. sudoku_game_file_system/games/current/current_easy.csv",
@@ -86,7 +85,7 @@ def get_game_level() -> int:
 		except ValueError:
 			print("Invalid input! Please enter a valid number.")
 
-# 
+# return the solved and puzzled matrix of specific level
 def get_matrix_by_level() -> list[list[int]] | None:
 	level = get_game_level()
 
@@ -103,6 +102,7 @@ def get_matrix_by_level() -> list[list[int]] | None:
 		return matrix, solved_matrix
 	raise 
 
+# for checking the valid input
 def check_valid_input(inputText, minValue = MIN_VALUE, maxValue = MAX_VALUE):
 	while True:
 		try:
@@ -113,6 +113,7 @@ def check_valid_input(inputText, minValue = MIN_VALUE, maxValue = MAX_VALUE):
 		except ValueError: 
 			print(f"\nInvalid input! Please enter a valid number between {MIN_VALUE} and {MAX_VALUE}.")
 
+# for get the user input
 def get_user_input() -> tuple[int, int, int]:
 	row_index    = check_valid_input("\nEnter Row (1-9): ")
 	column_index = check_valid_input("\nEnter Column (1-9): ")
@@ -126,6 +127,7 @@ def get_user_input() -> tuple[int, int, int]:
 
 	return rowInput, colInput, numInput
 
+# gives feedback according to game steps
 def handle_move_feedback(game):
 	if not game.isValueEmpty():
 		print("\nThe selected cell is already filled. Please choose an empty cell.")
@@ -140,6 +142,7 @@ def handle_move_feedback(game):
 		print("\nIncorrect Move! The number does not match the solution for the selected cell.")
 		print(game)
 
+# for input the login credentials
 def user_details_input() -> tuple[str, str]:
 	try:
 		display_intro("        ENTER YOUR CREDENTIALS        ")
