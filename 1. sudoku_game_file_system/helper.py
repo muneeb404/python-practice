@@ -4,7 +4,6 @@ import random
 import csv
 from sudoku_validator import is_valid_sudoku_solution
 import readchar
-import subprocess
 from tabulate import tabulate
 
 # for automatically input
@@ -54,27 +53,15 @@ def matrix_handler(mode):
     }
 	try:
 		matrix = get_file_matrix(file_map[mode])
-		# print(tabulate(matrix, tablefmt="fancy_grid" ))
 		if(not is_valid_sudoku_solution(matrix)):
 			raise ValueError(f"MATRIX NOT VALID. this {mode} matrix is not valid.") 
 
 		solved_matrix = [row[:] for row in matrix]
 		matrix_with_spaces = remove_random_spaces([row[:] for row in matrix], empty_map[mode])
-		# print(tabulate(solved_matrix, tablefmt="fancy_grid" ))
 
 		return matrix_with_spaces, solved_matrix
 	except Exception as e:
 		print(f"The Easy level Matrix is not VALID. Found internal error on matrix validation. Error is: {e}")
-	
-
-
-# EASY_MATRIX_GRID = remove_random_spaces(matrix_handler("easy"), EMPTY_SPACES_FOR_EASY)
-# MEDIUM_MATRIX_GRID = remove_random_spaces(matrix_handler("medium"), EMPTY_SPACES_FOR_MEDIUM)
-# HARD_MATRIX_GRID = remove_random_spaces(matrix_handler("hard"), EMPTY_SPACES_FOR_HARD)
-
-# SOLVED_EASY_MATRIX_GRID = matrix_handler("easy")
-# SOLVED_MEDIUM_MATRIX_GRID = matrix_handler("medium")
-# SOLVED_HARD_MATRIX_GRID = matrix_handler("hard")
 
 # for display the introductory msg
 def display_intro(inner_text = WELCOME_MSG) -> None:
@@ -142,6 +129,7 @@ def get_user_input() -> tuple[int, int, int]:
 def handle_move_feedback(game):
 	if not game.isValueEmpty():
 		print("\nThe selected cell is already filled. Please choose an empty cell.")
+		print(game)
 		return 
 
 	if game.checkResult():
@@ -150,6 +138,7 @@ def handle_move_feedback(game):
 		print(game)
 	else:
 		print("\nIncorrect Move! The number does not match the solution for the selected cell.")
+		print(game)
 
 def user_details_input() -> tuple[str, str]:
 	try:
@@ -214,7 +203,7 @@ def update_process():
 
 	files_list = [f for f in os.listdir(target_folder) if f.endswith(".csv")]
 
-	print("files list are : ", files_list)
+	print("\nFiles list are: \n")
 
 	for i, items in enumerate(files_list, start=1):
 		print(f"{i}. {items}")
