@@ -4,9 +4,9 @@
 
 # The *args keyword represents a varied number of arguments.
 # It is used to add together the values of multiple arguments
-def sum(*args):
+def sum(*hello):
     total = 0
-    for a in args:
+    for a in hello:
         total = total + a
         print(total)
 
